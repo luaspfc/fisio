@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Logo } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -38,12 +39,8 @@ export default function AgendarAtendimento() {
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-          <img
-            className="mx-auto h-20 w-auto"
-            src="/images/logo-conectafisio.png"
-            alt="ConectaFisio"
-          />
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Agendamento Confirmado!</h2>
+          <Logo className="justify-center" />
+          <h1 className="mt-6 text-3xl font-extrabold text-gray-900">Agendamento Confirmado!</h1>
           <p className="mt-2 text-sm text-gray-600">Seu atendimento foi agendado com sucesso</p>
         </div>
 
@@ -115,12 +112,8 @@ export default function AgendarAtendimento() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <img
-          className="mx-auto h-20 w-auto"
-          src="/images/logo-conectafisio.png"
-          alt="ConectaFisio"
-        />
-        <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Agendar Atendimento</h2>
+        <Logo className="justify-center" />
+        <h1 className="mt-6 text-3xl font-extrabold text-gray-900">Agendar Atendimento</h1>
         <p className="mt-2 text-sm text-gray-600">com {fisioterapeuta.nome}</p>
       </div>
 
@@ -142,9 +135,9 @@ export default function AgendarAtendimento() {
             {/* Step 1: Data */}
             {step === 1 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 1: Escolha a Data
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
@@ -176,9 +169,9 @@ export default function AgendarAtendimento() {
             {/* Step 2: Horário */}
             {step === 2 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 2: Escolha o Horário
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-3">
@@ -226,9 +219,9 @@ export default function AgendarAtendimento() {
             {/* Step 3: Endereço e Observações */}
             {step === 3 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 3: Endereço e Observações
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
@@ -259,7 +252,7 @@ export default function AgendarAtendimento() {
 
                 {/* Resumo */}
                 <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                  <h4 className="font-semibold text-gray-900 mb-3">Resumo do Agendamento</h4>
+                  <h3 className="font-semibold text-gray-900 mb-3">Resumo do Agendamento</h3>
                   <div className="space-y-2 text-sm">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Profissional:</span>

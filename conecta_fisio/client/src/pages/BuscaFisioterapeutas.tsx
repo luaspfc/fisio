@@ -1,8 +1,16 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { MapPin, Star, DollarSign, Calendar } from "lucide-react";
+import { PublicLayout } from "@/components/SiteLayout";
+import { Link } from "wouter";
 
 export default function BuscaFisioterapeutas() {
   const [searchTerm, setSearchTerm] = useState("");
@@ -54,11 +62,13 @@ export default function BuscaFisioterapeutas() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+    <PublicLayout>
       {/* Header */}
       <div className="bg-white border-b">
         <div className="max-w-6xl mx-auto px-4 py-6">
-          <h1 className="text-4xl font-bold mb-2">Encontre um Fisioterapeuta</h1>
+          <h1 className="text-4xl font-bold mb-2">
+            Encontre um fisioterapeuta domiciliar
+          </h1>
           <p className="text-muted-foreground">
             Conecte-se com profissionais qualificados e validados perto de você
           </p>
@@ -74,14 +84,20 @@ export default function BuscaFisioterapeutas() {
           <CardContent className="space-y-4">
             <div className="grid gap-4 md:grid-cols-3">
               <div>
-                <label className="text-sm font-medium mb-2 block">Especialidade</label>
+                <label
+                  htmlFor="busca-especialidade"
+                  className="text-sm font-medium mb-2 block"
+                >
+                  Especialidade
+                </label>
                 <select
+                  id="busca-especialidade"
                   value={especialidade}
-                  onChange={(e) => setEspecialidade(e.target.value)}
+                  onChange={e => setEspecialidade(e.target.value)}
                   className="w-full px-3 py-2 border border-input rounded-md bg-background"
                 >
                   <option value="">Todas as especialidades</option>
-                  {especialidades.map((esp) => (
+                  {especialidades.map(esp => (
                     <option key={esp} value={esp}>
                       {esp}
                     </option>
@@ -89,11 +105,17 @@ export default function BuscaFisioterapeutas() {
                 </select>
               </div>
               <div>
-                <label className="text-sm font-medium mb-2 block">Cidade</label>
+                <label
+                  htmlFor="busca-cidade"
+                  className="text-sm font-medium mb-2 block"
+                >
+                  Cidade
+                </label>
                 <Input
+                  id="busca-cidade"
                   placeholder="São Paulo, Rio de Janeiro..."
                   value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onChange={e => setSearchTerm(e.target.value)}
                 />
               </div>
               <div className="flex items-end">
@@ -104,24 +126,31 @@ export default function BuscaFisioterapeutas() {
         </Card>
 
         {/* Results */}
-        <div className="space-y-4">
+        <section className="space-y-4" aria-labelledby="resultados-titulo">
+          <h2 id="resultados-titulo" className="text-xl font-semibold">
+            Resultados
+          </h2>
           <div className="text-sm text-muted-foreground">
             Encontrados {fisioterapeutas.length} profissionais
           </div>
 
-          {fisioterapeutas.map((fisio) => (
+          {fisioterapeutas.map(fisio => (
             <Card key={fisio.id} className="hover:shadow-lg transition-shadow">
               <CardContent className="pt-6">
                 <div className="grid gap-4 md:grid-cols-4">
                   {/* Info */}
                   <div className="md:col-span-2">
                     <h3 className="text-lg font-semibold mb-1">{fisio.nome}</h3>
-                    <p className="text-sm text-muted-foreground mb-3">{fisio.especialidade}</p>
+                    <p className="text-sm text-muted-foreground mb-3">
+                      {fisio.especialidade}
+                    </p>
 
                     <div className="space-y-2 text-sm">
                       <div className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-muted-foreground" />
-                        <span>{fisio.cidade} • {fisio.distancia} km</span>
+                        <span>
+                          {fisio.cidade} • {fisio.distancia} km
+                        </span>
                       </div>
                       <div className="flex items-center gap-2">
                         <Star className="h-4 w-4 fill-yellow-400 text-yellow-400" />
@@ -141,36 +170,48 @@ export default function BuscaFisioterapeutas() {
                     {fisio.disponivel ? (
                       <div className="flex items-center gap-2 mb-3">
                         <div className="h-2 w-2 bg-green-500 rounded-full"></div>
-                        <span className="text-sm font-medium text-green-600">Disponível</span>
+                        <span className="text-sm font-medium text-green-600">
+                          Disponível
+                        </span>
                       </div>
                     ) : (
                       <div className="flex items-center gap-2 mb-3">
                         <div className="h-2 w-2 bg-gray-400 rounded-full"></div>
-                        <span className="text-sm text-gray-600">Indisponível</span>
+                        <span className="text-sm text-gray-600">
+                          Indisponível
+                        </span>
                       </div>
                     )}
                   </div>
 
                   {/* Actions */}
                   <div className="flex flex-col gap-2">
-                    <Button
-                      className="w-full"
-                      disabled={!fisio.disponivel}
-                      variant={fisio.disponivel ? "default" : "outline"}
-                    >
-                      <Calendar className="mr-2 h-4 w-4" />
-                      Agendar
-                    </Button>
-                    <Button variant="outline" className="w-full">
-                      Ver Perfil
+                    {fisio.disponivel ? (
+                      <Button asChild className="w-full">
+                        <Link href={`/agendar/${fisio.id}`}>
+                          <Calendar className="mr-2 h-4 w-4" />
+                          Agendar
+                        </Link>
+                      </Button>
+                    ) : (
+                      <Button className="w-full" disabled variant="outline">
+                        <Calendar className="mr-2 h-4 w-4" />
+                        Agendar
+                      </Button>
+                    )}
+                    <Button asChild variant="outline" className="w-full">
+                      <Link href={`/perfil/${fisio.id}`}>
+                        Ver perfil
+                        <span className="sr-only"> de {fisio.nome}</span>
+                      </Link>
                     </Button>
                   </div>
                 </div>
               </CardContent>
             </Card>
           ))}
-        </div>
+        </section>
       </div>
-    </div>
+    </PublicLayout>
   );
 }

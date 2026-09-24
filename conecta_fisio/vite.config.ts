@@ -3,11 +3,45 @@ import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import fs from "node:fs";
 import path from "path";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
 import { vitePluginManusRuntime } from "vite-plugin-manus-runtime";
 
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime()];
+// Analytics (Umami): o script só entra no HTML quando VITE_ANALYTICS_ENDPOINT e
+// VITE_ANALYTICS_WEBSITE_ID estão configurados. Sem eles, o navegador pedia o
+// endereço literal "%VITE_ANALYTICS_ENDPOINT%/umami" e recebia erro em toda página.
+function umamiAnalytics(): Plugin {
+  let endpoint: string | undefined;
+  let websiteId: string | undefined;
+  return {
+    name: "umami-analytics",
+    configResolved(config) {
+      endpoint = config.env.VITE_ANALYTICS_ENDPOINT;
+      websiteId = config.env.VITE_ANALYTICS_WEBSITE_ID;
+    },
+    transformIndexHtml() {
+      if (!endpoint || !websiteId) return [];
+      return [
+        {
+          tag: "script",
+          attrs: { defer: true, src: `${endpoint}/umami`, "data-website-id": websiteId },
+          injectTo: "body",
+        },
+      ];
+    },
+  };
+}
+
+// jsxLocPlugin e vitePluginManusRuntime só servem para o editor visual do Manus.
+// Com `apply: "serve"` eles rodam apenas no modo de desenvolvimento e não entram
+// no site publicado (o runtime do Manus adicionava ~360 KB de script no HTML).
+const plugins = [
+  react(),
+  tailwindcss(),
+  umamiAnalytics(),
+  { ...jsxLocPlugin(), apply: "serve" as const },
+  { ...vitePluginManusRuntime(), apply: "serve" as const },
+];
 
 export default defineConfig({
   plugins,

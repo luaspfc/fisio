@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Logo } from "@/components/SiteLayout";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Star, ThumbsUp, MessageCircle, CheckCircle2 } from "lucide-react";
@@ -41,12 +42,8 @@ export default function AvaliarAtendimento() {
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-          <img
-            className="mx-auto h-20 w-auto"
-            src="/images/logo-conectafisio.png"
-            alt="ConectaFisio"
-          />
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Obrigado!</h2>
+          <Logo className="justify-center" />
+          <h1 className="mt-6 text-3xl font-extrabold text-gray-900">Obrigado!</h1>
           <p className="mt-2 text-sm text-gray-600">Sua avaliação foi registrada com sucesso</p>
         </div>
 
@@ -86,12 +83,8 @@ export default function AvaliarAtendimento() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <img
-          className="mx-auto h-20 w-auto"
-          src="/images/logo-conectafisio.png"
-          alt="ConectaFisio"
-        />
-        <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Avalie seu Atendimento</h2>
+        <Logo className="justify-center" />
+        <h1 className="mt-6 text-3xl font-extrabold text-gray-900">Avalie seu Atendimento</h1>
         <p className="mt-2 text-sm text-gray-600">Sua opinião é muito importante para nós</p>
       </div>
 
@@ -126,9 +119,9 @@ export default function AvaliarAtendimento() {
             {/* Step 1: Nota Geral */}
             {step === 1 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 1: Como foi seu atendimento?
-                </h3>
+                </h2>
 
                 <div className="text-center">
                   <p className="text-sm text-gray-600 mb-4">Clique nas estrelas para avaliar</p>
@@ -178,9 +171,9 @@ export default function AvaliarAtendimento() {
             {/* Step 2: Aspectos Específicos */}
             {step === 2 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 2: Avalie os Aspectos
-                </h3>
+                </h2>
 
                 <div className="space-y-4">
                   {Object.entries(aspectosLabels).map(([key, label]) => (
@@ -232,9 +225,9 @@ export default function AvaliarAtendimento() {
             {/* Step 3: Comentários e Recomendação */}
             {step === 3 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 3: Comentários e Recomendação
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-2">

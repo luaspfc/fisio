@@ -280,17 +280,30 @@ upstream conecta_fisio_ai {
     server localhost:8000;
 }
 
+# SEO: escolha UMA versão do domínio (aqui, sem "www") e redirecione todas
+# as outras para ela com 301. Use a mesma versão na variável SITE_URL.
 server {
     listen 80;
     server_name seu_dominio.com www.seu_dominio.com;
 
-    # Redirecionar HTTP para HTTPS
-    return 301 https://$server_name$request_uri;
+    # Redirecionar HTTP para HTTPS (sempre para o domínio principal)
+    return 301 https://seu_dominio.com$request_uri;
 }
 
 server {
     listen 443 ssl http2;
-    server_name seu_dominio.com www.seu_dominio.com;
+    server_name www.seu_dominio.com;
+
+    ssl_certificate /etc/letsencrypt/live/seu_dominio.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/seu_dominio.com/privkey.pem;
+
+    # https://www -> https:// (evita conteúdo duplicado em dois endereços)
+    return 301 https://seu_dominio.com$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    server_name seu_dominio.com;
 
     # SSL (será configurado com Let's Encrypt)
     ssl_certificate /etc/letsencrypt/live/seu_dominio.com/fullchain.pem;
@@ -300,6 +313,10 @@ server {
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_ciphers HIGH:!aNULL:!MD5;
     ssl_prefer_server_ciphers on;
+
+    # HSTS: navegadores passam a usar sempre HTTPS. Ative só depois de
+    # confirmar que o HTTPS funciona em todo o site.
+    add_header Strict-Transport-Security "max-age=31536000" always;
 
     # Logs
     access_log /var/log/nginx/conecta-fisio-access.log;
@@ -335,8 +352,8 @@ server {
     # Gzip Compression
     gzip on;
     gzip_types text/plain text/css text/xml text/javascript
-               application/x-javascript application/xml+rss
-               application/javascript application/json;
+               application/x-javascript application/xml+rss application/xml
+               application/javascript application/json image/svg+xml;
     gzip_min_length 1000;
 }
 ```
@@ -393,6 +410,10 @@ nano ~/.env
 ```env
 # Node Environment
 NODE_ENV=production
+
+# Endereço público principal, com https e sem barra no final.
+# Usado em canonical, sitemap.xml, robots.txt e Open Graph (SEO).
+SITE_URL=https://seu_dominio.com
 
 # Database
 DATABASE_URL=mysql://conectafisio:senha_segura@localhost:3306/conecta_fisio

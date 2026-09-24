@@ -70,7 +70,7 @@ export default function GerenciarAssinatura() {
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100">
         <Card className="w-full max-w-md p-8 shadow-xl border-gray-100">
           <AlertCircle className="w-12 h-12 text-red-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-center text-gray-900 mb-2">Acesso Restrito</h2>
+          <h1 className="text-xl font-bold text-center text-gray-900 mb-2">Acesso Restrito</h1>
           <p className="text-center text-gray-600">
             Apenas fisioterapeutas podem acessar esta página.
           </p>

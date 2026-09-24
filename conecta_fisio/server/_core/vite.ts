@@ -5,6 +5,7 @@ import { nanoid } from "nanoid";
 import path from "path";
 import { createServer as createViteServer } from "vite";
 import viteConfig from "../../vite.config";
+import { applySeoToHtml } from "./seo";
 
 export async function setupVite(app: Express, server: Server) {
   const serverOptions = {
@@ -39,7 +40,8 @@ export async function setupVite(app: Express, server: Server) {
         `src="/src/main.tsx?v=${nanoid()}"`
       );
       const page = await vite.transformIndexHtml(url, template);
-      res.status(200).set({ "Content-Type": "text/html" }).end(page);
+      const seo = applySeoToHtml(page, req);
+      res.status(seo.status).set({ "Content-Type": "text/html" }).end(seo.html);
     } catch (e) {
       vite.ssrFixStacktrace(e as Error);
       next(e);
@@ -58,10 +60,37 @@ export function serveStatic(app: Express) {
     );
   }
 
-  app.use(express.static(distPath));
+  app.use(
+    express.static(distPath, {
+      // index.html é sempre montado abaixo, com as tags de SEO da página.
+      index: false,
+      setHeaders(res, filePath) {
+        // Arquivos em /assets têm hash no nome: podem ficar em cache por 1 ano.
+        if (filePath.includes(`${path.sep}assets${path.sep}`)) {
+          res.setHeader("Cache-Control", "public, max-age=31536000, immutable");
+        } else {
+          res.setHeader("Cache-Control", "public, max-age=86400");
+        }
+      },
+    })
+  );
+
+  const indexPath = path.resolve(distPath, "index.html");
+  let template: string | undefined;
 
   // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(path.resolve(distPath, "index.html"));
+  app.use("*", async (req, res, next) => {
+    try {
+      template ??= await fs.promises.readFile(indexPath, "utf-8");
+      const seo = applySeoToHtml(template, req);
+      res.status(seo.status).set({
+        "Content-Type": "text/html; charset=utf-8",
+        "Cache-Control": "no-cache",
+      });
+      if (!seo.indexable) res.set("X-Robots-Tag", "noindex");
+      res.end(seo.html);
+    } catch (e) {
+      next(e);
+    }
   });
 }

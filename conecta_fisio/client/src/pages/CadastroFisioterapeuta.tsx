@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Logo } from "@/components/SiteLayout";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -53,12 +55,8 @@ export default function CadastroFisioterapeuta() {
     return (
       <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
         <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-          <img
-            className="mx-auto h-20 w-auto"
-            src="/images/logo-conectafisio.png"
-            alt="ConectaFisio"
-          />
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Cadastro Enviado!</h2>
+          <Logo className="justify-center" />
+          <h1 className="mt-6 text-3xl font-extrabold text-gray-900">Cadastro Enviado!</h1>
           <p className="mt-2 text-sm text-gray-600">Sua solicitação foi recebida com sucesso</p>
         </div>
 
@@ -66,7 +64,7 @@ export default function CadastroFisioterapeuta() {
           <div className="bg-white py-8 px-4 shadow-xl border border-gray-100 sm:rounded-2xl sm:px-10">
             <div className="text-center">
               <CheckCircle2 className="mx-auto h-16 w-16 text-green-500 mb-4" />
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">Próximos Passos</h3>
+              <h2 className="text-lg font-semibold text-gray-900 mb-2">Próximos Passos</h2>
               <div className="space-y-3 text-sm text-gray-600 text-left">
                 <div className="flex gap-3">
                   <span className="flex-shrink-0 h-6 w-6 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-xs font-bold">
@@ -90,7 +88,9 @@ export default function CadastroFisioterapeuta() {
 
               <div className="mt-6 pt-6 border-t border-gray-200">
                 <p className="text-xs text-gray-500 mb-4">Tempo estimado: 2 a 5 dias úteis</p>
-                <Button className="w-full">Voltar para Home</Button>
+                <Button asChild className="w-full">
+                  <Link href="/">Voltar para a página inicial</Link>
+                </Button>
               </div>
             </div>
           </div>
@@ -102,12 +102,8 @@ export default function CadastroFisioterapeuta() {
   return (
     <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8 font-sans">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <img
-          className="mx-auto h-20 w-auto"
-          src="/images/logo-conectafisio.png"
-          alt="ConectaFisio"
-        />
-        <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Cadastro de Fisioterapeuta</h2>
+        <Logo className="justify-center" />
+        <h1 className="mt-6 text-3xl font-extrabold text-gray-900">Cadastro de Fisioterapeuta</h1>
         <p className="mt-2 text-sm text-gray-600">Preencha seus dados profissionais para começar</p>
       </div>
 
@@ -129,9 +125,9 @@ export default function CadastroFisioterapeuta() {
             {/* Step 1: Informações Básicas */}
             {currentStep === 1 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 1: Informações Básicas
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700">Nome Completo</label>
@@ -188,9 +184,9 @@ export default function CadastroFisioterapeuta() {
             {/* Step 2: Especialidades e Localização */}
             {currentStep === 2 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 2: Especialidades e Localização
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-3">
@@ -277,9 +273,9 @@ export default function CadastroFisioterapeuta() {
             {/* Step 3: Valores */}
             {currentStep === 3 && (
               <>
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">
+                <h2 className="text-lg font-semibold text-gray-900 mb-4">
                   Passo 3: Valores e Confirmação
-                </h3>
+                </h2>
 
                 <div>
                   <label className="block text-sm font-medium text-gray-700">
@@ -299,7 +295,7 @@ export default function CadastroFisioterapeuta() {
 
                 {/* Resumo */}
                 <div className="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                  <h4 className="font-semibold text-gray-900 mb-3">Resumo do Cadastro</h4>
+                  <h3 className="font-semibold text-gray-900 mb-3">Resumo do Cadastro</h3>
                   <div className="space-y-2 text-sm">
                     <p>
                       <span className="font-medium">Nome:</span> {formData.nomeCompleto}
