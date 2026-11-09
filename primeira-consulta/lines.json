@@ -1,9 +1,52 @@
 [
- {"id": "l01", "text": "Vai fazer sua primeira consulta de fisioterapia?", "voice": "pf_dora", "lang": "pt-br", "speed": 1.0},
- {"id": "l02", "text": "Veja como ela funciona, passo a passo.", "voice": "pf_dora", "lang": "pt-br", "speed": 1.0},
- {"id": "l03", "text": "Primeiro, a gente conversa: onde dói, desde quando, e como é a sua rotina.", "voice": "pf_dora", "lang": "pt-br", "speed": 1.0},
- {"id": "l04", "text": "Depois, a avaliação: postura, movimento e força, com testes simples.", "voice": "pf_dora", "lang": "pt-br", "speed": 1.0},
- {"id": "l05", "text": "Com isso, você entende o que está acontecendo e recebe um plano de tratamento.", "voice": "pf_dora", "lang": "pt-br", "speed": 1.0},
- {"id": "l06", "text": "E o melhor: você já sai com os primeiros exercícios para fazer em casa.", "voice": "pf_dora", "lang": "pt-br", "speed": 1.0},
- {"id": "l07", "text": "Fisiocerto. Primeira consulta, primeiro passo.", "voice": "pf_dora", "lang": "pt-br", "speed": 0.95}
+ {
+  "id": "l01",
+  "text": "Vai fazer sua primeira consulta de fisioterapia?",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l02",
+  "text": "Veja como ela funciona, passo a passo.",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l03",
+  "text": "Primeiro, a gente conversa: onde dói, desde quando, e como é a sua rotina.",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l04",
+  "text": "Depois, a avaliação: postura, movimento e força, com testes simples.",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l05",
+  "text": "Com isso, você entende o que está acontecendo e recebe um plano de tratamento.",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l06",
+  "text": "E o melhor: você já sai com os primeiros exercícios para fazer em casa.",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 1.0
+ },
+ {
+  "id": "l07",
+  "text": "Fisiocerto. Primeira consulta, primeiro passo.",
+  "voice": "pf_dora",
+  "lang": "pt-br",
+  "speed": 0.95,
+  "asr": "Fizem o certo. Primeira consulta, primeiro passo."
+ }
 ]

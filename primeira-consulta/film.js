@@ -124,7 +124,7 @@ export async function build() {
   const f2 = figure(...F2, 1.0, 'side');
   tl.draw(K, f2, VO.l04 + .85, { by: VO.l04 + 1.9 });
   const SH = [F2[0] + 4, F2[1] - 455];
-  tl.draw(B, [...W.dashed([[F2[0] - 2, R2 + 420], [F2[0] - 2, F2[1] + 30]], { w: 7, dash: 34, gap: 24, smooth: 0 }), ...T('postura', 1300, R2 + 470, { h: 54 })], atS('l04', 'postura'), { by: atS('l04', 'movimento') - .08 });
+  tl.draw(B, [...W.dashed([[F2[0] - 2, R2 + 420], [F2[0] - 2, F2[1] + 30]], { w: 7, dash: 34, gap: 24, smooth: 0 }), ...T('postura', 1300, R2 + 470, { h: 54 })], atS('l04', 'postura') - .4, { by: atS('l04', 'movimento') - .05 });
   tl.draw(B, [...W.arrow(SH[0] + 6, SH[1] + 170, SH[0] + 130, SH[1] - 120, { w: 8, curve: [SH[0] + 175, SH[1] + 60], head: 28 }), ...T('movimento', 1300, R2 + 700, { h: 54 })], atS('l04', 'movimento'), { by: atE('l04', 'movimento') + .15 });
   const HAND = [F2[0] + 160, F2[1] - 660];
   tl.draw(B, [...W.arrow(HAND[0] + 40, HAND[1] - 210, HAND[0] + 10, HAND[1] - 40, { w: 9, head: 30 }), ...T('força', 1300, R2 + 930, { h: 54 })], atS('l04', 'forca') - .05, { by: atE('l04', 'forca') + .2 });
