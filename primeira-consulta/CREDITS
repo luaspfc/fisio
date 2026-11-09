@@ -1,0 +1,13 @@
+Primeira consulta — Fisiocerto
+Filme feito inteiramente em código (Whiteboard Explainer). Roteiro, desenhos, trilha e efeitos sonoros são originais.
+
+Terceiros usados no filme:
+
+Piano: "Salamander Grand Piano V3" by Alexander Holm, licensed under CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/)
+Voz: Kokoro-82M (hexgrad), voz pf_dora, licença Apache 2.0 (https://huggingface.co/hexgrad/Kokoro-82M), via kokoro-onnx (MIT)
+Conferência da fala: faster-whisper (MIT) com o modelo Whisper "small" (OpenAI, MIT); não aparece no filme
+Fonte do quadro: EMS Tech (Sheldon B. Michaels), SIL Open Font License 1.1
+Fonte da legenda: Architects Daughter (Kimberly Geswein), SIL Open Font License 1.1 (fonts/OFL-ArchitectsDaughter.txt)
+Efeitos sonoros (marcador, ímã, tampa, relógio, sala): sintetizados em código, sem amostras de terceiros
+
+O nome "Fisiocerto" é material do cliente.

@@ -215,15 +215,18 @@ export async function build() {
 
   // ───────── subtitles (≤ 32 chars per row in portrait, clause splits)
   const subs = [];
+  const SPLIT = {                                             // caption breaks chosen by hand (≤ 2 rows, ≥ 1.8 s each)
+    l03: ['Primeiro, a gente conversa: onde dói, desde quando,', 'e como é a sua rotina.'],
+    l04: ['Depois, a avaliação: postura, movimento e força,', 'com testes simples.'],
+    l05: ['Com isso, você entende o que está acontecendo', 'e recebe um plano de tratamento.'],
+    l06: ['E o melhor: você já sai com os primeiros exercícios', 'para fazer em casa.'],
+  };
   for (const L of lines) {
-    const ws = words[L.id], t0 = VO[L.id];
-    const parts = L.text.match(/[^,.:?]+[,.:?…]*\s*/g).reduce((acc, p) => {
-      const last = acc[acc.length - 1];
-      if (last != null && ((last + p).trim().length <= 34 || (p.trim().length < 12 && (last + p).trim().length <= 60))) acc[acc.length - 1] += p; else acc.push(p); return acc; }, []);
+    const ws = words[L.id], t0 = VO[L.id], parts = SPLIT[L.id] || [L.text];
     let wi = 0;
     for (const p of parts) {
       const n = p.trim().split(/\s+/).length, a = ws[wi], b = ws[Math.min(ws.length - 1, wi + n - 1)]; wi += n;
-      subs.push({ t0: t0 + a[1] - .05, t1: t0 + b[2] + .35, text: p.trim() });
+      subs.push({ t0: t0 + Math.max(0, a[1]) - .05, t1: t0 + b[2] + .55, text: p.trim() });   // Whisper can start a line's first word before 0
     }
   }
   for (let i = 0; i < subs.length; i++) {
