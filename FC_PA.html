@@ -1,0 +1,1117 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário de PA e FC | FisioCerto</title>
+<meta name="description" content="Ferramenta gratuita para gerar um diário de pressão arterial e frequência cardíaca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --roxo:#8A1CCF;
+  --lilas:#EAD8FD;
+  --verde:#00A884;
+  --vermelho:#D62839;
+  --bg:#FAF8FC;
+  --fg:#26313F;
+  --line:#E4DEEC;
+  --muted:#707784;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:Roboto,Arial,sans-serif;
+  font-size:15px;
+  line-height:1.55;
+}
+.wrap{
+  max-width:1120px;
+  margin:auto;
+  padding:28px 16px 48px;
+}
+h1,h2,h3,legend{
+  font-family:"Roboto Condensed",Roboto,Arial,sans-serif;
+  line-height:1.2;
+}
+h1{
+  font-size:clamp(26px,4vw,36px);
+  margin:10px 0;
+}
+.eyebrow{
+  color:var(--roxo);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+header{margin-bottom:24px;max-width:720px}
+header p{color:var(--muted)}
+.priv{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:20px;
+  background:#F4EEFB;
+  font-size:13px;
+}
+.priv b{color:#007D63}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  gap:24px;
+  align-items:start;
+}
+.panel{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  display:grid;
+  gap:22px;
+}
+fieldset{
+  border:0;
+  padding:0;
+  margin:0;
+  display:grid;
+  gap:12px;
+  min-width:0;
+}
+legend{
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:12px;
+}
+.row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+label.f{
+  display:grid;
+  gap:5px;
+  font-size:13px;
+  font-weight:500;
+  min-width:0;
+}
+small,.hint{
+  color:var(--muted);
+  font-weight:400;
+  font-size:13px;
+}
+input[type=text],
+input[type=date],
+input[type=number],
+textarea,select{
+  width:100%;
+  min-width:0;
+  font:inherit;
+  color:var(--fg);
+  background:var(--bg);
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:9px;
+}
+textarea{
+  min-height:80px;
+  resize:vertical;
+}
+input:focus,textarea:focus,select:focus{
+  outline:2px solid var(--roxo);
+}
+.req{color:var(--vermelho)}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.chip{position:relative}
+.chip input{
+  position:absolute;
+  opacity:0;
+  inset:0;
+  width:100%;
+  height:100%;
+  cursor:pointer;
+}
+.chip span{
+  display:inline-block;
+  padding:8px 13px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--bg);
+  font-size:14px;
+}
+.chip input:checked+span{
+  background:var(--lilas);
+  border-color:var(--roxo);
+}
+.chip input:focus-visible+span{
+  outline:3px solid var(--roxo);
+}
+.check{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  font-size:14px;
+}
+.check input{
+  accent-color:var(--roxo);
+  width:17px;
+  height:17px;
+  flex:none;
+}
+button.primary{
+  width:100%;
+  background:var(--roxo);
+  color:white;
+  border:0;
+  border-radius:11px;
+  padding:15px;
+  font:inherit;
+  font-weight:700;
+  cursor:pointer;
+}
+button:disabled{opacity:.5}
+.status{font-size:14px}
+.ok{color:#007D63}
+.bad,.err{color:var(--vermelho)}
+.preview{
+  position:sticky;
+  top:16px;
+}
+.pv-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:10px;
+}
+.sheet{
+  background:#fff;
+  padding:22px 20px;
+  aspect-ratio:210/297;
+  overflow:hidden;
+  border-radius:6px;
+  box-shadow:0 10px 30px #26133719;
+  font-size:11px;
+  line-height:1.35;
+}
+.logo{
+  font-family:"Roboto Condensed",Arial,sans-serif;
+  font-size:22px;
+  font-weight:700;
+}
+.g{color:var(--verde)}
+.p{color:var(--roxo)}
+.sheet h3{font-size:14px}
+.pbox{
+  background:#F6EEFE;
+  padding:9px;
+  border-radius:6px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  margin-bottom:8px;
+}
+.pbox div{overflow-wrap:anywhere}
+.obox,.abox{
+  border:1px solid #D9D3E2;
+  border-radius:6px;
+  padding:8px;
+  margin-bottom:8px;
+  font-size:10px;
+}
+.abox{border-color:var(--vermelho)}
+.abox b{color:var(--vermelho)}
+table{
+  border-collapse:collapse;
+  width:100%;
+  table-layout:fixed;
+  font-size:9px;
+}
+th{
+  background:var(--roxo);
+  color:white;
+  text-align:left;
+  padding:5px 3px;
+}
+td{
+  border-bottom:1px solid #D9D3E2;
+  padding:5px 3px;
+  height:20px;
+  overflow-wrap:anywhere;
+}
+tr.z td{background:#F7F4FA}
+td.pa{text-align:center;color:#B9B2C4}
+.info{
+  margin-top:40px;
+  max-width:760px;
+}
+details{
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:0 16px;
+  margin-bottom:10px;
+}
+summary{
+  cursor:pointer;
+  font-weight:500;
+  padding:14px 0;
+}
+details p,details ul{margin:0 0 16px}
+a{color:var(--roxo)}
+footer{
+  margin-top:36px;
+  border-top:1px solid var(--line);
+  padding-top:16px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .preview{position:static}
+}
+@media(max-width:480px){
+  .row{grid-template-columns:1fr}
+  .panel{padding:16px}
+  .sheet{padding:14px 10px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">FisioCerto · Ferramentas</div>
+  <h1>Diário de pressão arterial e frequência cardíaca</h1>
+  <p>Preencha o nome do paciente e o período. A ferramenta monta uma folha em PDF com as datas e os momentos de medida, pronta para imprimir ou enviar ao paciente.</p>
+  <div class="priv">
+    <b>Privado:</b> os dados do formulário não são enviados a um servidor. O PDF é gerado no seu aparelho.
+  </div>
+</header>
+
+<div class="grid">
+
+<form class="panel" id="form" novalidate>
+
+<fieldset>
+  <legend>Paciente</legend>
+
+  <label class="f">
+    Nome do paciente <span class="req">*</span>
+    <input type="text" id="nome" maxlength="80" autocomplete="off" placeholder="Nome completo">
+  </label>
+
+  <div class="row">
+    <label class="f">
+      Data de nascimento <small>Opcional</small>
+      <input type="date" id="nasc">
+    </label>
+
+    <label class="f">
+      Profissional e CREFITO <small>Opcional</small>
+      <input type="text" id="prof" maxlength="70" autocomplete="off" placeholder="Nome e CREFITO">
+    </label>
+  </div>
+</fieldset>
+
+<fieldset>
+  <legend>Período</legend>
+
+  <div class="row">
+    <label class="f">
+      Primeiro dia
+      <input type="date" id="inicio">
+    </label>
+
+    <label class="f">
+      Número de dias <small>1 a 60</small>
+      <input type="number" id="dias" min="1" max="60" value="7">
+    </label>
+  </div>
+
+  <div class="hint" id="periodoTxt"></div>
+</fieldset>
+
+<fieldset>
+  <legend>Momentos de medida</legend>
+
+  <div class="chips" id="momentos">
+
+    <label class="chip">
+      <input type="checkbox" value="Manhã" checked>
+      <span>Manhã</span>
+    </label>
+
+    <label class="chip">
+      <input type="checkbox" value="Tarde">
+      <span>Tarde</span>
+    </label>
+
+    <label class="chip">
+      <input type="checkbox" value="Noite" checked>
+      <span>Noite</span>
+    </label>
+
+    <label class="chip">
+      <input type="checkbox" value="Antes do exercício">
+      <span>Antes do exercício</span>
+    </label>
+
+    <label class="chip">
+      <input type="checkbox" value="Após o exercício">
+      <span>Após o exercício</span>
+    </label>
+
+  </div>
+
+  <label class="f">
+    Outro momento
+    <small>Opcional. Ex.: Ao acordar ou antes do remédio</small>
+    <input type="text" id="outro" maxlength="28" autocomplete="off">
+  </label>
+
+  <label class="f">
+    Medidas seguidas em cada momento
+    <select id="repet">
+      <option value="1">1 medida</option>
+      <option value="2">2 medidas</option>
+      <option value="3">3 medidas</option>
+    </select>
+  </label>
+
+  <label class="check">
+    <input type="checkbox" id="spo2">
+    Incluir coluna de SpO₂ (%)
+  </label>
+
+  <p class="err" id="errMom" hidden>
+    Marque pelo menos um momento de medida.
+  </p>
+
+</fieldset>
+
+<fieldset>
+  <legend>Orientações na folha</legend>
+
+  <label class="check">
+    <input type="checkbox" id="orient" checked>
+    Incluir orientações de preparo para medir a pressão.
+  </label>
+
+  <label class="f">
+    Quando o paciente deve avisar você
+    <small>Opcional. Você define os valores.</small>
+    <textarea id="alerta" maxlength="300" placeholder="Ex.: PA acima de ___/___ mmHg ou FC acima de ___ bpm em repouso. Tontura ao levantar."></textarea>
+  </label>
+
+  <p class="hint">
+    A ferramenta não sugere metas nem valores de alerta. Essa decisão é do profissional, conforme a avaliação e a conduta médica do paciente.
+  </p>
+</fieldset>
+
+<button type="submit" class="primary" id="btnPdf">
+  Gerar PDF
+</button>
+
+<div id="status" class="status" role="status" aria-live="polite"></div>
+
+</form>
+
+<aside class="preview">
+
+<div class="pv-meta">
+  <span>Prévia da primeira página</span>
+  <b id="pvCount"></b>
+</div>
+
+<div class="sheet">
+
+  <div class="logo">
+    <span class="g">Fisio</span><span class="p">Certo</span>
+  </div>
+
+  <h3>Diário de pressão arterial e frequência cardíaca</h3>
+
+  <div class="pbox">
+    <div>Paciente: <b id="pvNome"></b></div>
+    <div>Nascimento: <span id="pvNasc"></span></div>
+    <div>Período: <span id="pvPer"></span></div>
+    <div>Profissional: <span id="pvProf"></span></div>
+  </div>
+
+  <div class="obox" id="pvOrient">
+    <b>Como medir:</b> sentado, após 5 minutos de repouso, costas apoiadas, pernas descruzadas e braço apoiado na altura do coração. Não falar durante a medida.
+  </div>
+
+  <div class="abox">
+    <b>Atenção:</b> <span id="pvAlerta"></span>
+  </div>
+
+  <table>
+    <thead id="pvHead"></thead>
+    <tbody id="pvBody"></tbody>
+  </table>
+
+</div>
+</aside>
+
+</div>
+
+<section class="info">
+
+<h2>Perguntas frequentes</h2>
+
+<details>
+  <summary>Para que serve o diário de pressão e frequência cardíaca?</summary>
+  <p>Para o paciente registrar as medidas em dias e horários combinados. O registro ajuda o fisioterapeuta e a equipe de saúde a acompanhar a pressão e o pulso fora do consultório, em repouso e ao redor do exercício.</p>
+</details>
+
+<details>
+  <summary>Como preparar o paciente para medir a pressão em casa?</summary>
+  <ul>
+    <li>Esvaziar a bexiga antes.</li>
+    <li>Evitar exercício físico na hora anterior.</li>
+    <li>Evitar café, bebida alcoólica, cigarro e refeição nos 30 minutos anteriores.</li>
+    <li>Sentar com as costas apoiadas, pés no chão e pernas descruzadas.</li>
+    <li>Repousar de 3 a 5 minutos.</li>
+    <li>Apoiar o braço na altura do coração, com a palma para cima.</li>
+    <li>Utilizar manguito adequado no braço desnudo.</li>
+    <li>Não falar durante a medida.</li>
+    <li>Anotar o valor logo em seguida.</li>
+  </ul>
+</details>
+
+<details>
+  <summary>Por que a folha não traz valores de referência?</summary>
+  <p>Porque metas de pressão e frequência variam com a idade, as doenças, os medicamentos e o tipo de exercício. O profissional deve definir os valores individualmente.</p>
+</details>
+
+<details>
+  <summary>Os dados do paciente ficam salvos?</summary>
+  <p>A ferramenta não utiliza banco de dados nem armazenamento próprio. Os dados são processados no navegador. O profissional é responsável pela guarda do PDF e da folha preenchida.</p>
+</details>
+
+<details>
+  <summary>Referência científica</summary>
+  <p>Barroso WKS, Rodrigues CIS, Bortolotto LA, et al. Diretrizes Brasileiras de Hipertensão Arterial – 2020. Arq Bras Cardiol. 2021;116(3):516–658.</p>
+  <p>
+    <a href="https://doi.org/10.36660/abc.20201238" target="_blank" rel="noopener">Acessar artigo científico</a>
+  </p>
+</details>
+
+</section>
+
+<footer>
+  <p>Ferramenta de apoio clínico. Não substitui avaliação, diagnóstico e prescrição profissional.</p>
+  <p>Em caso de dor no peito, falta de ar intensa, desmaio, fraqueza ou dormência súbita, ligue 192 (SAMU).</p>
+  <p>FisioCerto · <a href="https://fisiocerto.com.br">fisiocerto.com.br</a></p>
+</footer>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+"use strict";
+
+const $ = id => document.getElementById(id);
+
+const SEMANA = [
+  "dom","seg","ter","qua","qui","sex","sáb"
+];
+
+const URGENCIA =
+  "Dor no peito, falta de ar intensa, desmaio, fraqueza ou dormência súbita: ligue 192 (SAMU).";
+
+const ORIENTACOES = [
+  "Esvazie a bexiga. Na hora anterior, evite exercício; nos 30 minutos anteriores, evite café, álcool, cigarro e refeição.",
+  "Sente com as costas apoiadas, pés no chão e pernas descruzadas. Descanse de 3 a 5 minutos antes de medir.",
+  "Apoie o braço na altura do coração, palma para cima e manguito no braço desnudo. Não fale durante a medida.",
+  "Anote os valores e o horário. Se medir mais de uma vez, espere cerca de 1 minuto entre as medidas."
+];
+
+function iso(d){
+  return d.getFullYear()+"-"+
+    String(d.getMonth()+1).padStart(2,"0")+"-"+
+    String(d.getDate()).padStart(2,"0");
+}
+
+function deISO(s){
+  if(!s)return null;
+  const [a,m,d]=s.split("-").map(Number);
+  return new Date(a,m-1,d);
+}
+
+function br(d){
+  return d.toLocaleDateString("pt-BR");
+}
+
+$("inicio").value=iso(new Date());
+
+function lerConfig(){
+
+  const momentos=[
+    ...document.querySelectorAll("#momentos input:checked")
+  ].map(e=>e.value);
+
+  const outro=$("outro").value.trim();
+
+  if(outro)momentos.push(outro);
+
+  const dias=Math.max(
+    1,
+    Math.min(60,parseInt($("dias").value)||7)
+  );
+
+  const inicio=deISO($("inicio").value)||new Date();
+
+  const datas=[];
+
+  for(let i=0;i<dias;i++){
+    const d=new Date(inicio);
+    d.setDate(d.getDate()+i);
+    datas.push(d);
+  }
+
+  return {
+    nome:$("nome").value.trim(),
+    nasc:deISO($("nasc").value),
+    prof:$("prof").value.trim(),
+    datas,
+    momentos,
+    repet:parseInt($("repet").value)||1,
+    spo2:$("spo2").checked,
+    orient:$("orient").checked,
+    alerta:$("alerta").value.trim()
+  };
+}
+
+function gerarLinhas(cfg){
+
+  const linhas=[];
+
+  cfg.datas.forEach((data,idxDia)=>{
+
+    let primeiro=true;
+
+    cfg.momentos.forEach(momento=>{
+
+      for(let r=1;r<=cfg.repet;r++){
+
+        linhas.push({
+          data,
+          idxDia,
+          primeiro,
+          momento:cfg.repet>1
+            ? momento+" ("+r+"ª)"
+            : momento
+        });
+
+        primeiro=false;
+      }
+    });
+  });
+
+  return linhas;
+}
+
+function atualizarPrevia(){
+
+  const c=lerConfig();
+
+  const periodo=br(c.datas[0])+
+    " a "+br(c.datas[c.datas.length-1]);
+
+  $("pvNome").textContent=c.nome||"________________";
+  $("pvNasc").textContent=c.nasc?br(c.nasc):"___/___/_____";
+  $("pvProf").textContent=c.prof||"________________";
+  $("pvPer").textContent=periodo;
+  $("periodoTxt").textContent=periodo;
+  $("pvOrient").hidden=!c.orient;
+  $("pvAlerta").textContent=
+    (c.alerta?c.alerta+" · ":"")+URGENCIA;
+  $("errMom").hidden=c.momentos.length>0;
+
+  const cab=[
+    "Data","Momento","Hora",
+    "PA (mmHg)","FC (bpm)"
+  ];
+
+  if(c.spo2)cab.push("SpO₂ (%)");
+
+  cab.push("Sintomas / obs.");
+
+  $("pvHead").textContent="";
+
+  const tr=document.createElement("tr");
+
+  cab.forEach(t=>{
+    const th=document.createElement("th");
+    th.textContent=t;
+    tr.appendChild(th);
+  });
+
+  $("pvHead").appendChild(tr);
+
+  const linhas=gerarLinhas(c);
+
+  $("pvCount").textContent=linhas.length+" linhas";
+
+  const tb=$("pvBody");
+
+  tb.textContent="";
+
+  linhas.slice(0,18).forEach(r=>{
+
+    const tr=document.createElement("tr");
+
+    if(r.idxDia%2)tr.className="z";
+
+    const valores=[
+      r.primeiro
+        ? SEMANA[r.data.getDay()]+" "+br(r.data).slice(0,5)
+        : "",
+      r.momento,
+      ":",
+      "/",
+      ""
+    ];
+
+    if(c.spo2)valores.push("");
+
+    valores.push("");
+
+    valores.forEach((v,i)=>{
+
+      const td=document.createElement("td");
+
+      td.textContent=v;
+
+      if(i===2||i===3)td.className="pa";
+
+      tr.appendChild(td);
+    });
+
+    tb.appendChild(tr);
+
+  });
+
+  if(window.jspdf && linhas.length){
+    try{
+      const n=montarPDF(c).getNumberOfPages();
+      $("pvCount").textContent+=
+        " · "+n+(n===1?" página":" páginas");
+    }catch(e){}
+  }
+}
+
+function montarPDF(c){
+
+  const {jsPDF}=window.jspdf;
+
+  const doc=new jsPDF({
+    orientation:"portrait",
+    unit:"mm",
+    format:"a4"
+  });
+
+  const M=14;
+  const W=210;
+  const L=182;
+  const LIMITE=279;
+  const ALT=8.2;
+
+  const roxo=[138,28,207];
+  const verde=[0,168,132];
+  const texto=[38,49,63];
+
+  let y=18;
+
+  function cor(v){
+    doc.setTextColor(...v);
+  }
+
+  function marca(){
+
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(16);
+
+    cor(verde);
+    doc.text("Fisio",M,y);
+
+    const w=doc.getTextWidth("Fisio");
+
+    cor(roxo);
+    doc.text("Certo",M+w,y);
+
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(8);
+    cor([112,119,132]);
+
+    doc.text(
+      "fisiocerto.com.br",
+      W-M,y,
+      {align:"right"}
+    );
+
+    y+=9;
+
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(13);
+    cor(texto);
+
+    doc.text(
+      "Diário de pressão arterial e frequência cardíaca",
+      M,y
+    );
+
+    y+=7;
+  }
+
+  function textoBloco(t,tam=9){
+
+    doc.setFontSize(tam);
+    cor(texto);
+
+    const linhas=doc.splitTextToSize(t,L);
+
+    linhas.forEach(l=>{
+      doc.text(l,M,y);
+      y+=4;
+    });
+
+    y+=2;
+  }
+
+  marca();
+
+  doc.setFont("helvetica","normal");
+
+  textoBloco("Paciente: "+c.nome);
+
+  textoBloco(
+    "Nascimento: "+
+    (c.nasc?br(c.nasc):"____/____/________")
+  );
+
+  textoBloco(
+    "Profissional: "+
+    (c.prof||"________________________________")
+  );
+
+  textoBloco(
+    "Período: "+br(c.datas[0])+
+    " a "+br(c.datas[c.datas.length-1])
+  );
+
+  if(c.orient){
+
+    doc.setFont("helvetica","bold");
+    textoBloco("Como medir a pressão",10);
+
+    doc.setFont("helvetica","normal");
+
+    ORIENTACOES.forEach(t=>{
+      textoBloco("- "+t,8.3);
+    });
+  }
+
+  if(c.alerta){
+
+    doc.setFont("helvetica","bold");
+    textoBloco("Avise o profissional se:",10);
+
+    doc.setFont("helvetica","normal");
+    textoBloco(c.alerta,8.5);
+  }
+
+  doc.setFont("helvetica","bold");
+  textoBloco(URGENCIA,8.5);
+
+  const cols=[
+    {t:"Data",w:22},
+    {t:"Momento",w:36},
+    {t:"Hora",w:15},
+    {t:"PA (mmHg)",w:30},
+    {t:"FC (bpm)",w:18}
+  ];
+
+  if(c.spo2){
+    cols.push({t:"SpO2 (%)",w:17});
+  }
+
+  const usado=cols.reduce((s,a)=>s+a.w,0);
+
+  cols.push({
+    t:"Sintomas / obs.",
+    w:L-usado
+  });
+
+  function cabecalho(){
+
+    doc.setFillColor(...roxo);
+    doc.rect(M,y,L,8,"F");
+
+    doc.setTextColor(255,255,255);
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(8);
+
+    let x=M;
+
+    cols.forEach(a=>{
+      doc.text(a.t,x+2,y+5);
+      x+=a.w;
+    });
+
+    y+=8;
+  }
+
+  function novaPagina(){
+
+    doc.addPage();
+
+    y=18;
+
+    cabecalho();
+  }
+
+  const linhas=gerarLinhas(c);
+
+  const porDia=c.momentos.length*c.repet;
+
+  if(y+8+ALT>LIMITE){
+
+    novaPagina();
+
+  }else{
+
+    cabecalho();
+
+  }
+
+  linhas.forEach((r,i)=>{
+
+    const alturaDia=porDia*ALT;
+
+    if(
+      r.primeiro &&
+      alturaDia<=LIMITE-26 &&
+      y+alturaDia>LIMITE
+    ){
+      novaPagina();
+    }
+
+    if(y+ALT>LIMITE){
+      novaPagina();
+    }
+
+    if(r.idxDia%2){
+
+      doc.setFillColor(247,244,250);
+      doc.rect(M,y,L,ALT,"F");
+    }
+
+    doc.setDrawColor(217,211,226);
+    doc.setLineWidth(.2);
+    doc.line(M,y+ALT,M+L,y+ALT);
+
+    let x=M;
+
+    cols.forEach((a,j)=>{
+
+      if(j>0)doc.line(x,y,x,y+ALT);
+
+      doc.setFontSize(8);
+      doc.setFont("helvetica","normal");
+      cor(texto);
+
+      if(j===0&&r.primeiro){
+
+        doc.setFont("helvetica","bold");
+
+        doc.text(
+          SEMANA[r.data.getDay()]+" "+
+          br(r.data).slice(0,5),
+          x+2,y+5.3
+        );
+
+      }else if(j===1){
+
+        const partes=doc.splitTextToSize(
+          r.momento,a.w-4
+        );
+
+        if(partes.length>1){
+          doc.setFontSize(7);
+          doc.text(partes.slice(0,2),x+2,y+3);
+        }else{
+          doc.text(partes[0],x+2,y+5.3);
+        }
+
+      }else if(j===2||j===3){
+
+        cor([185,178,196]);
+
+        doc.text(
+          j===2?":":"/",
+          x+a.w/2,y+5.3,
+          {align:"center"}
+        );
+      }
+
+      x+=a.w;
+
+    });
+
+    y+=ALT;
+
+  });
+
+  const total=doc.getNumberOfPages();
+
+  for(let p=1;p<=total;p++){
+
+    doc.setPage(p);
+
+    doc.setDrawColor(217,211,226);
+    doc.line(M,283,W-M,283);
+
+    doc.setFont("helvetica","normal");
+    doc.setFontSize(7);
+
+    cor([112,119,132]);
+
+    const rodape=doc.splitTextToSize(
+      c.nome+" · Ferramenta de apoio clínico. Leve esta folha às consultas.",
+      L-28
+    );
+
+    doc.text(rodape[0],M,288);
+
+    doc.text(
+      "Página "+p+" de "+total,
+      W-M,288,
+      {align:"right"}
+    );
+
+  }
+
+  return doc;
+
+}
+
+function status(t,classe=""){
+  $("status").textContent=t;
+  $("status").className="status "+classe;
+}
+
+$("form").addEventListener("submit",e=>{
+
+  e.preventDefault();
+
+  const c=lerConfig();
+
+  if(!c.nome){
+
+    status(
+      "Escreva o nome do paciente para gerar o PDF.",
+      "bad"
+    );
+
+    $("nome").focus();
+
+    return;
+  }
+
+  if(!c.momentos.length){
+
+    status(
+      "Marque pelo menos um momento de medida.",
+      "bad"
+    );
+
+    return;
+  }
+
+  if(!window.jspdf){
+
+    status(
+      "O gerador de PDF não carregou. Verifique a internet e recarregue a página.",
+      "bad"
+    );
+
+    return;
+  }
+
+  $("btnPdf").disabled=true;
+
+  try{
+
+    const doc=montarPDF(c);
+
+    const nome=c.nome
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g,"")
+      .replace(/[^a-zA-Z0-9]+/g,"-")
+      .slice(0,40);
+
+    const arquivo=
+      "Diario-PA-FC_"+nome+
+      "_"+iso(c.datas[0])+".pdf";
+
+    doc.save(arquivo);
+
+    status("PDF gerado com sucesso!","ok");
+
+  }catch(erro){
+
+    status(
+      "Não foi possível gerar o PDF. Tente novamente.",
+      "bad"
+    );
+
+  }finally{
+
+    $("btnPdf").disabled=false;
+
+  }
+
+});
+
+let timer;
+
+$("form").addEventListener("input",()=>{
+
+  clearTimeout(timer);
+
+  timer=setTimeout(atualizarPrevia,180);
+
+  status("");
+
+});
+
+$("form").addEventListener("change",()=>{
+
+  clearTimeout(timer);
+
+  timer=setTimeout(atualizarPrevia,60);
+
+});
+
+atualizarPrevia();
+
+window.addEventListener("load",atualizarPrevia);
+
+</script>
+
+</body>
+</html>
